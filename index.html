@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blooklist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Blooklist</h1>
+  <p class="sub">People with zero contact. No exceptions.</p>
+  <div id="lockStatus" class="status"></div>
+</header>
+
+<main>
+  <section class="panel rules">
+    <h2>Rules</h2>
+    <ol>
+      <li><b>Zero contact.</b> Anyone on this list gets no calls, texts, messages, visits or replies from me. Nothing.</li>
+      <li><b>Permanent at 25.</b> Once I turn 25, everyone on this list can never talk to me or contact me again. After that date nobody can be removed.</li>
+      <li><b>Relay rule.</b> If someone who is not on the list passes contact from a listed person to me, they get blocklisted too. Both are blocked.</li>
+      <li><b>Every entry needs a reason.</b> No reason, no listing.</li>
+    </ol>
+    <h3>Reasons</h3>
+    <ul id="reasonList" class="reasons"></ul>
+    <form id="reasonForm" class="row">
+      <input id="newReason" placeholder="Add a new reason" required>
+      <button type="submit">Add reason</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2 id="formTitle">Add a person</h2>
+    <form id="personForm">
+      <label>Name <input id="name" required></label>
+      <label>Reason <select id="reason" required></select></label>
+      <label id="relayWrap" hidden>Passed contact from <select id="relayFor"></select></label>
+      <label>Notes <textarea id="notes" rows="2"></textarea></label>
+      <div class="row">
+        <button type="submit" id="saveBtn">Add to Blooklist</button>
+        <button type="button" id="cancelBtn" class="ghost" hidden>Cancel edit</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>My birthday</h2>
+    <label>Date of birth <input type="date" id="birth"></label>
+    <p class="hint">Used to work out when the list becomes permanent.</p>
+  </section>
+
+  <section class="panel wide">
+    <div class="row between">
+      <h2>People (<span id="count">0</span>)</h2>
+      <input id="search" placeholder="Search" class="search">
+    </div>
+    <ul id="people" class="people"></ul>
+  </section>
+
+  <section class="panel wide">
+    <h2>Save your list</h2>
+    <p class="hint">Download the new people.json, then replace the old one in this folder.</p>
+    <div class="row">
+      <button id="exportBtn">Download new people.json</button>
+      <label class="fileBtn ghost">Load a people.json<input type="file" id="importFile" accept=".json" hidden></label>
+    </div>
+    <p id="msg" class="hint"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
