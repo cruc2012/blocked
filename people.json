@@ -1,11 +1,29 @@
 {
-  "meta": { "birthDate": "", "lockAge": 25 },
+  "meta": {
+    "birthDate": "2000-02-08",
+    "lockAge": 25
+  },
   "reasons": [
-    { "id": 1, "label": "Sexist" },
-    { "id": 2, "label": "Passed contact from a blocked person" },
-    { "id": 3, "label": "Harassment or threats" },
-    { "id": 4, "label": "Disrespect" },
-    { "id": 5, "label": "Lying or manipulation" }
+    {
+      "id": 1,
+      "label": "Sexist"
+    },
+    {
+      "id": 2,
+      "label": "Passed contact from a blocked person"
+    },
+    {
+      "id": 3,
+      "label": "Harassment or threats"
+    },
+    {
+      "id": 4,
+      "label": "Disrespect"
+    },
+    {
+      "id": 5,
+      "label": "Lying or manipulation"
+    }
   ],
   "people": []
 }
