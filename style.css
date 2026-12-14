@@ -1,73 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blooklist</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <h1>Blooklist</h1>
-  <p class="sub">People with zero contact. No exceptions.</p>
-  <div id="lockStatus" class="status"></div>
-</header>
-
-<main>
-  <section class="panel rules">
-    <h2>Rules</h2>
-    <ol>
-      <li><b>Zero contact.</b> Anyone on this list gets no calls, texts, messages, visits or replies from me. Nothing.</li>
-      <li><b>Permanent at 25.</b> Once I turn 25, everyone on this list can never talk to me or contact me again. After that date nobody can be removed.</li>
-      <li><b>Relay rule.</b> If someone who is not on the list passes contact from a listed person to me, they get blocklisted too. Both are blocked.</li>
-      <li><b>Every entry needs a reason.</b> No reason, no listing.</li>
-    </ol>
-    <h3>Reasons</h3>
-    <ul id="reasonList" class="reasons"></ul>
-    <form id="reasonForm" class="row">
-      <input id="newReason" placeholder="Add a new reason" required>
-      <button type="submit">Add reason</button>
-    </form>
-  </section>
-
-  <section class="panel">
-    <h2 id="formTitle">Add a person</h2>
-    <form id="personForm">
-      <label>Name <input id="name" required></label>
-      <label>Reason <select id="reason" required></select></label>
-      <label id="relayWrap" hidden>Passed contact from <select id="relayFor"></select></label>
-      <label>Notes <textarea id="notes" rows="2"></textarea></label>
-      <div class="row">
-        <button type="submit" id="saveBtn">Add to Blooklist</button>
-        <button type="button" id="cancelBtn" class="ghost" hidden>Cancel edit</button>
-      </div>
-    </form>
-  </section>
-
-  <section class="panel">
-    <h2>My birthday</h2>
-    <label>Date of birth <input type="date" id="birth"></label>
-    <p class="hint">Used to work out when the list becomes permanent.</p>
-  </section>
-
-  <section class="panel wide">
-    <div class="row between">
-      <h2>People (<span id="count">0</span>)</h2>
-      <input id="search" placeholder="Search" class="search">
-    </div>
-    <ul id="people" class="people"></ul>
-  </section>
-
-  <section class="panel wide">
-    <h2>Save your list</h2>
-    <p class="hint">Download the new people.json, then replace the old one in this folder.</p>
-    <div class="row">
-      <button id="exportBtn">Download new people.json</button>
-      <label class="fileBtn ghost">Load a people.json<input type="file" id="importFile" accept=".json" hidden></label>
-    </div>
-    <p id="msg" class="hint"></p>
-  </section>
-</main>
-<script src="script.js"></script>
-</body>
-</html>
+:root{--bg:#14110f;--panel:#1e1a17;--line:#3a322c;--text:#f1e9e1;--mute:#a1948a;--red:#e5484d;--red-d:#b3282d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+header{padding:48px 24px 24px;max-width:1000px;margin:0 auto}
+h1{font-size:clamp(2.6rem,8vw,4.5rem);margin:0;letter-spacing:-.03em;color:var(--red);text-decoration:line-through;text-decoration-thickness:4px}
+.sub{color:var(--mute);margin:.2rem 0 1rem;font-size:1.1rem}
+.status{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:4px;font-family:system-ui,sans-serif;font-size:.9rem}
+.status.locked{border-color:var(--red);color:var(--red)}
+main{max-width:1000px;margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}
+.wide{grid-column:1/-1}
+h2{margin:0 0 12px;font-size:1.4rem}h3{margin:18px 0 8px;font-size:1.1rem}
+ol{padding-left:1.2rem;margin:0}li{margin-bottom:8px}
+.reasons{padding-left:1.2rem;margin:0 0 12px;list-style:decimal;font-family:system-ui,sans-serif;font-size:.95rem}
+label{display:block;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--mute);margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:9px 11px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;font:inherit;font-family:system-ui,sans-serif}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button,.fileBtn{background:var(--red);color:#fff;border:0;border-radius:4px;padding:9px 16px;font:600 .9rem system-ui,sans-serif;cursor:pointer;margin:0}
+button:hover{background:var(--red-d)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.ghost:hover{background:var(--line)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.fileBtn{display:inline-block}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row input{margin:0;flex:1}
+.between{justify-content:space-between}
+.search{max-width:220px;margin:0}
+.hint{color:var(--mute);font:.85rem system-ui,sans-serif;margin:6px 0 12px}
+.people{list-style:none;padding:0;margin:0}
+.person{border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.person b{font-size:1.1rem}
+.tag{display:inline-block;background:var(--red-d);color:#fff;font:.75rem system-ui,sans-serif;padding:2px 8px;border-radius:3px;margin-left:8px}
+.meta{color:var(--mute);font:.85rem system-ui,sans-serif}
+.empty{color:var(--mute);padding:12px 0}
+.acts{display:flex;gap:8px;align-items:flex-start}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
